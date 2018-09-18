@@ -94,7 +94,7 @@ typeHandler
        为了将来的引用，MyBatis 支持下列JDBC 类型，通过JdbcType 枚举： 
 BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，BINARY，BLOB，NVARCHAR，SMALLINT，DOUBLE，LONGVARCHAR，VARBINARY，CLOB，NCHAR，INTEGER，NUMERIC，DATE，LONGVARBINARY，BOOLEAN，NCLOB，BIGINT，DECIMAL，TIME，NULL，CURSOR 
 
-### 1.1.2 constructor 
+#### 1.1.2 constructor 
 我们使用id、result时候，需要定义java实体类的属性映射到数据库表的字段上。这个时候是使用JavaBean实现的。当然我们也可以使用实体类的构造方法来实现值的映射，这个时候是通过构造方法参数的书写的顺序来进行赋值的。使用construcotr功能有限（例如使用collection级联查询）。上面使用id、result实现的功能就可以改为：
 
 ``` xml
@@ -120,7 +120,7 @@ public StudentEntity(String studentID, String studentName, String studentSex, Da
   this.studentBirthday = studentBirthday; 
 }
 ```
-### 1.1.3 association联合 
+#### 1.1.3 association联合 
 联合元素用来处理“一对一”的关系。需要指定映射的Java实体类的属性，属性的javaType（通常MyBatis 自己会识别）。对应的数据库表的列名称。如果想覆写的话返回结果的值，需要指定typeHandler。 
 不同情况需要告诉MyBatis 如何加载一个联合。MyBatis 可以用两种方式加载：
  
@@ -134,7 +134,7 @@ public StudentEntity(String studentID, String studentName, String studentSex, Da
 ``` java
 private TeacherEntity teacherEntity; 
 ```
-#### 1.1.3.1使用select实现联合 
+##### 1.1.3.1使用select实现联合 
 例：班级实体类中有班主任的属性，通过联合在得到一个班级实体时，同时映射出班主任实体。 
 这样可以直接复用在TeacherMapper.xml文件中定义好的查询teacher根据其ID的select语句。而且不需要修改写好的SQL语句，只需要直接修改resultMap即可。 
 ClassMapper.xml文件部分内容： 
@@ -168,7 +168,7 @@ TeacherMapper.xml文件部分内容：
    WHERE TT.TEACHER_ID = #{teacherID} 
 </select>
 ```
-#### 1.1.3.2使用resultMap实现联合 
+##### 1.1.3.2使用resultMap实现联合 
 与上面同样的功能，查询班级，同时查询器班主任。需在association中添加resultMap（在teacher的xml文件中定义好的），新写sql（查询班级表left join教师表），不需要teacher的select。 
 修改ClassMapper.xml文件部分内容：  
 ``` xml
@@ -186,7 +186,7 @@ TeacherMapper.xml文件部分内容：
 </select> 
 ```
 其中的teacherResultMap请见上面TeacherMapper.xml文件部分内容中。 
-# 1.1.4 collection聚集 
+#### 1.1.4 collection聚集 
 聚集元素用来处理“一对多”的关系。需要指定映射的Java实体类的属性，属性的javaType（一般为ArrayList）；列表中对象的类型ofType（Java实体类）；对应的数据库表的列名称； 
 不同情况需要告诉MyBatis 如何加载一个聚集。MyBatis 可以用两种方式加载： 
 （1）. select: 执行一个其它映射的SQL 语句返回一个Java实体类型。较灵活； 
@@ -196,7 +196,7 @@ TeacherMapper.xml文件部分内容：
 ``` java
 private List<StudentEntity> studentList;  
 ```
-#### 1.1.4.1使用select实现聚集 
+##### 1.1.4.1使用select实现聚集 
 用法和联合很类似，区别在于，这是一对多，所以一般映射过来的都是列表。所以这里需要定义javaType为ArrayList，还需要定义列表中对象的类型ofType，以及必须设置的select的语句名称（需要注意的是，这里的查询student的select语句条件必须是外键classID）。 
 ClassMapper.xml文件部分内容： 
 ``` xml
@@ -229,7 +229,7 @@ StudentMapper.xml文件部分内容：
   WHERE ST.CLASS_ID = #{classID} 
 </select> 
 ```
-#### 1.1.4.2使用resultMap实现聚集 
+##### 1.1.4.2使用resultMap实现聚集 
 使用resultMap，就需要重写一个sql，left join学生表。 
 ``` xml
 <resultMap type="ClassEntity" id="classResultMap"> 
@@ -251,7 +251,7 @@ StudentMapper.xml文件部分内容：
 </select> 
 ```
 其中的teacherResultMap请见上面TeacherMapper.xml文件部分内容中。studentResultMap请见上面StudentMapper.xml文件部分内容中。 
-### 1.1.5 discriminator鉴别器 
+#### 1.1.5 discriminator鉴别器 
 有时一个单独的数据库查询也许返回很多不同（但是希望有些关联）数据类型的结果集。鉴别器元素就是被设计来处理这个情况的，还有包括类的继承层次结构。鉴别器非常容易理解，因为它的表现很像Java语言中的switch语句。 
 定义鉴别器指定了column和javaType属性。列是MyBatis查找比较值的地方。JavaType是需要被用来保证等价测试的合适类型（尽管字符串在很多情形下都会有用）。 
 下面这个例子为，当classId为20000001时，才映射classId属性。 
