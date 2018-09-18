@@ -26,7 +26,7 @@ SQL 映射XML 文件一些初级的元素：
 （7）. delete – 映射DELEETE 语句 
 （8）. select  -  映射SELECT语句 
 
-1.1 resultMap 
+# 1.1 resultMap 
 resultMap 是MyBatis 中最重要最强大的元素了。你可以让你比使用JDBC 调用结果集省掉90%的代码，也可以让你做许多JDBC 不支持的事。现实上，要写一个等同类似于交互的映射这样的复杂语句，可能要上千行的代码。ResultMaps的目的，就是这样简单的语句而不需要多余的结果映射，更多复杂的语句，除了只要一些绝对必须的语句描述关系以外，再也不需要其它的。 
 resultMap属性：type为java实体类；id为此resultMap的标识。 
 
@@ -44,6 +44,6 @@ resultMap可以设置的映射：
     a) case – 基本一些值的结果映射的case 情形 
 i. nested result mappings –一个case 情形本身就是一个结果映射，因此也可以包括一些相同的元素，也可以引用一个外部resultMap。 
 
-1.1.1 id、result 
+# 1.1.1 id、result 
 id、result是最简单的映射，id为主键映射；result其他基本数据库表字段到实体类属性的映射。 
 最简单的例子：
