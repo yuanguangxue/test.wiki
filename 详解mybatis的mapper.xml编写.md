@@ -3,17 +3,17 @@
 ## 1.resultMap 
 SQL 映射XML 文件是所有sql语句放置的地方。需要定义一个workspace，一般定义为对应的接口类的路径。写好SQL语句映射文件后，需要在MyBAtis配置文件mappers标签中引用，例如： 
 
-`<mappers>` 
+`<mappers>
 
-   `<mapper resource="com/liming/manager/data/mappers/UserMapper.xml" /> `
+   <mapper resource="com/liming/manager/data/mappers/UserMapper.xml" />
 
-   `<mapper resource="com/liming/manager/data/mappers/StudentMapper.xml" />`
+   <mapper resource="com/liming/manager/data/mappers/StudentMapper.xml" />
 
-   `<mapper resource="com/liming/manager/data/mappers/ClassMapper.xml" />`
+   <mapper resource="com/liming/manager/data/mappers/ClassMapper.xml" />
 
-   `<mapper resource="com/liming/manager/data/mappers/TeacherMapper.xml" />` 
+   <mapper resource="com/liming/manager/data/mappers/TeacherMapper.xml" />
 
-`</mappers>`
+</mappers>`
 
 当Java接口与XML文件在一个相对路径下时，可以不在myBatis配置文件的mappers中声明。 
 SQL 映射XML 文件一些初级的元素： 
@@ -70,19 +70,19 @@ id、result是最简单的映射，id为主键映射；result其他基本数据�
 
 最简单的例子：
 
-`<resultMap type="liming.student.manager.data.model.StudentEntity" id="studentResultMap">`
+`<resultMap type="liming.student.manager.data.model.StudentEntity" id="studentResultMap">
  
-  `<id property="studentId"    column="STUDENT_ID" javaType="String" jdbcType="VARCHAR"/>` 
+  <id property="studentId"    column="STUDENT_ID" javaType="String" jdbcType="VARCHAR"/>
   
-  `<result property="studentName"    column="STUDENT_NAME" javaType="String" jdbcType="VARCHAR"/>` 
+  <result property="studentName"    column="STUDENT_NAME" javaType="String" jdbcType="VARCHAR"/>
   
-  `<result property="studentSex"    column="STUDENT_SEX" javaType="int" jdbcType="INTEGER"/>` 
+  <result property="studentSex"    column="STUDENT_SEX" javaType="int" jdbcType="INTEGER"/>` 
   
-  `<result property="studentBirthday"  column="STUDENT_BIRTHDAY" javaType="Date" jdbcType="DATE"/>` 
+  <result property="studentBirthday"  column="STUDENT_BIRTHDAY" javaType="Date" jdbcType="DATE"/> 
   
-  `<result property="studentPhoto" column="STUDENT_PHOTO" javaType="byte[]" jdbcType="BLOB" typeHandler="org.apache.ibatis.type.BlobTypeHandler" />` 
+  <result property="studentPhoto" column="STUDENT_PHOTO" javaType="byte[]" jdbcType="BLOB" typeHandler="org.apache.ibatis.type.BlobTypeHandler" />
 
-`</resultMap> `
+</resultMap> `
 
 id、result语句属性配置细节： 
 属性 
@@ -105,9 +105,9 @@ BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，
 # 1.1.2 constructor 
 我们使用id、result时候，需要定义java实体类的属性映射到数据库表的字段上。这个时候是使用JavaBean实现的。当然我们也可以使用实体类的构造方法来实现值的映射，这个时候是通过构造方法参数的书写的顺序来进行赋值的。使用construcotr功能有限（例如使用collection级联查询）。上面使用id、result实现的功能就可以改为：
 
-`<resultMap type="StudentEntity" id="studentResultMap" >`
+`<resultMap type="StudentEntity" id="studentResultMap" >
   
- `<constructor>`
+ <constructor>
  
     <idArg javaType="String" column="STUDENT_ID"/>
     
@@ -117,18 +117,23 @@ BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，
  
     <arg javaType="Date" column="STUDENT_BIRTHDAY"/>
  
-  `</constructor>`
+  </constructor>
 
-`</resultMap>`
+</resultMap>`
 
 当然，我们需要定义StudentEntity实体类的构造方法： 
 
-`public StudentEntity(String studentID, String studentName, String studentSex, Date studentBirthday){ 
+`public StudentEntity(String studentID, String studentName, String studentSex, Date studentBirthday){
+ 
   this.studentID = studentID; 
+  
   this.studentName = studentName; 
+  
   this.studentSex = studentSex; 
+  
   this.studentBirthday = studentBirthday; 
 }` 
+
 #1.1.3 association联合 
 联合元素用来处理“一对一”的关系。需要指定映射的Java实体类的属性，属性的javaType（通常MyBatis 自己会识别）。对应的数据库表的列名称。如果想覆写的话返回结果的值，需要指定typeHandler。 
 不同情况需要告诉MyBatis 如何加载一个联合。MyBatis 可以用两种方式加载：
