@@ -120,7 +120,7 @@ public StudentEntity(String studentID, String studentName, String studentSex, Da
   this.studentBirthday = studentBirthday; 
 }
 ```
-#1.1.3 association联合 
+# 1.1.3 association联合 
 联合元素用来处理“一对一”的关系。需要指定映射的Java实体类的属性，属性的javaType（通常MyBatis 自己会识别）。对应的数据库表的列名称。如果想覆写的话返回结果的值，需要指定typeHandler。 
 不同情况需要告诉MyBatis 如何加载一个联合。MyBatis 可以用两种方式加载：
  
