@@ -17,6 +17,7 @@ SQL 映射XML 文件是所有sql语句放置的地方。需要定义一个worksp
 
 当Java接口与XML文件在一个相对路径下时，可以不在myBatis配置文件的mappers中声明。 
 SQL 映射XML 文件一些初级的元素： 
+
 （1）. cache – 配置给定模式的缓存
  
 （2）. cache-ref – 从别的模式中引用一个缓存 
