@@ -69,6 +69,7 @@ i. nested result mappings –一个case 情形本身就是一个结果映射，�
 id、result是最简单的映射，id为主键映射；result其他基本数据库表字段到实体类属性的映射。 
 
 最简单的例子：
+
 `<resultMap type="liming.student.manager.data.model.StudentEntity" id="studentResultMap">`
  
   `<id property="studentId"    column="STUDENT_ID" javaType="String" jdbcType="VARCHAR"/>` 
