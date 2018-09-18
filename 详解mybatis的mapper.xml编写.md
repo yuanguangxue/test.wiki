@@ -69,16 +69,16 @@ i. nested result mappings –一个case 情形本身就是一个结果映射，�
 id、result是最简单的映射，id为主键映射；result其他基本数据库表字段到实体类属性的映射。 
 
 最简单的例子：
-`<resultMap type="liming.student.manager.data.model.StudentEntity" id="studentResultMap">
+`<resultMap type="liming.student.manager.data.model.StudentEntity" id="studentResultMap">`
  
-  <id property="studentId"    column="STUDENT_ID" javaType="String" jdbcType="VARCHAR"/> 
+  `<id property="studentId"    column="STUDENT_ID" javaType="String" jdbcType="VARCHAR"/>` 
   
-  <result property="studentName"    column="STUDENT_NAME" javaType="String" jdbcType="VARCHAR"/> 
+  `<result property="studentName"    column="STUDENT_NAME" javaType="String" jdbcType="VARCHAR"/>` 
   
-  <result property="studentSex"    column="STUDENT_SEX" javaType="int" jdbcType="INTEGER"/> 
+  `<result property="studentSex"    column="STUDENT_SEX" javaType="int" jdbcType="INTEGER"/>` 
   
-  <result property="studentBirthday"  column="STUDENT_BIRTHDAY" javaType="Date" jdbcType="DATE"/> 
+  `<result property="studentBirthday"  column="STUDENT_BIRTHDAY" javaType="Date" jdbcType="DATE"/>` 
   
-  <result property="studentPhoto" column="STUDENT_PHOTO" javaType="byte[]" jdbcType="BLOB" typeHandler="org.apache.ibatis.type.BlobTypeHandler" /> 
+  `<result property="studentPhoto" column="STUDENT_PHOTO" javaType="byte[]" jdbcType="BLOB" typeHandler="org.apache.ibatis.type.BlobTypeHandler" />` 
 
-</resultMap> `
+`</resultMap> `
