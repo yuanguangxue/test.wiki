@@ -130,7 +130,104 @@ public StudentEntity(String studentID, String studentName, String studentSex, Da
 
 例如，一个班级对应一个班主任。 
 
-首先定义好班级中的班主任属性： 
+  首先定义好班级中的班主任属性： 
 ``` java
 private TeacherEntity teacherEntity; 
 ```
+# 1.1.3.1使用select实现联合 
+例：班级实体类中有班主任的属性，通过联合在得到一个班级实体时，同时映射出班主任实体。 
+这样可以直接复用在TeacherMapper.xml文件中定义好的查询teacher根据其ID的select语句。而且不需要修改写好的SQL语句，只需要直接修改resultMap即可。 
+ClassMapper.xml文件部分内容： 
+``` xml
+<resultMap type="ClassEntity" id="classResultMap"> 
+  <id property="classID" column="CLASS_ID" /> 
+  <result property="className" column="CLASS_NAME" /> 
+  <result property="classYear" column="CLASS_YEAR" /> 
+  <association property="teacherEntity" column="TEACHER_ID" select="getTeacher"/> 
+</resultMap> 
+  
+<select id="getClassByID" parameterType="String" resultMap="classResultMap"> 
+  SELECT * FROM CLASS_TBL CT 
+  WHERE CT.CLASS_ID = #{classID}; 
+</select>
+```
+TeacherMapper.xml文件部分内容： 
+``` xml
+<resultMap type="TeacherEntity" id="teacherResultMap"> 
+  <id property="teacherID" column="TEACHER_ID" /> 
+  <result property="teacherName" column="TEACHER_NAME" /> 
+  <result property="teacherSex" column="TEACHER_SEX" /> 
+  <result property="teacherBirthday" column="TEACHER_BIRTHDAY"/> 
+  <result property="workDate" column="WORK_DATE"/> 
+  <result property="professional" column="PROFESSIONAL"/> 
+</resultMap> 
+  
+<select id="getTeacher" parameterType="String" resultMap="teacherResultMap"> 
+  SELECT * 
+   FROM TEACHER_TBL TT 
+   WHERE TT.TEACHER_ID = #{teacherID} 
+</select>
+```
+# 1.1.3.2使用resultMap实现联合 
+与上面同样的功能，查询班级，同时查询器班主任。需在association中添加resultMap（在teacher的xml文件中定义好的），新写sql（查询班级表left join教师表），不需要teacher的select。 
+修改ClassMapper.xml文件部分内容：  
+``` xml
+<resultMap type="ClassEntity" id="classResultMap"> 
+  <id property="classID" column="CLASS_ID" /> 
+  <result property="className" column="CLASS_NAME" /> 
+  <result property="classYear" column="CLASS_YEAR" /> 
+  <association property="teacherEntity" column="TEACHER_ID" resultMap="teacherResultMap"/> 
+</resultMap> 
+  
+<select id="getClassAndTeacher" parameterType="String" resultMap="classResultMap"> 
+  SELECT * 
+   FROM CLASS_TBL CT LEFT JOIN TEACHER_TBL TT ON CT.TEACHER_ID = TT.TEACHER_ID 
+   WHERE CT.CLASS_ID = #{classID}; 
+</select> 
+```
+其中的teacherResultMap请见上面TeacherMapper.xml文件部分内容中。 
+# 1.1.4 collection聚集 
+聚集元素用来处理“一对多”的关系。需要指定映射的Java实体类的属性，属性的javaType（一般为ArrayList）；列表中对象的类型ofType（Java实体类）；对应的数据库表的列名称； 
+不同情况需要告诉MyBatis 如何加载一个聚集。MyBatis 可以用两种方式加载： 
+（1）. select: 执行一个其它映射的SQL 语句返回一个Java实体类型。较灵活； 
+（2）. resultsMap: 使用一个嵌套的结果映射来处理通过join查询结果集，映射成Java实体类型。 
+例如，一个班级有多个学生。 
+首先定义班级中的学生列表属性： 
+``` java
+private List<StudentEntity> studentList;  
+```
+# 1.1.4.1使用select实现聚集 
+用法和联合很类似，区别在于，这是一对多，所以一般映射过来的都是列表。所以这里需要定义javaType为ArrayList，还需要定义列表中对象的类型ofType，以及必须设置的select的语句名称（需要注意的是，这里的查询student的select语句条件必须是外键classID）。 
+ClassMapper.xml文件部分内容： 
+``` xml
+<resultMap type="ClassEntity" id="classResultMap"> 
+  <id property="classID" column="CLASS_ID" /> 
+  <result property="className" column="CLASS_NAME" /> 
+  <result property="classYear" column="CLASS_YEAR" /> 
+  <association property="teacherEntity" column="TEACHER_ID" select="getTeacher"/> 
+  <collection property="studentList" column="CLASS_ID" javaType="ArrayList" ofType="StudentEntity" select="getStudentByClassID"/> 
+</resultMap> 
+  
+<select id="getClassByID" parameterType="String" resultMap="classResultMap"> 
+  SELECT * FROM CLASS_TBL CT 
+  WHERE CT.CLASS_ID = #{classID}; 
+</select> 
+```
+StudentMapper.xml文件部分内容： 
+``` xml
+<!-- java属性，数据库表字段之间的映射定义 --> 
+<resultMap type="StudentEntity" id="studentResultMap"> 
+  <id property="studentID" column="STUDENT_ID" /> 
+  <result property="studentName" column="STUDENT_NAME" /> 
+  <result property="studentSex" column="STUDENT_SEX" /> 
+  <result property="studentBirthday" column="STUDENT_BIRTHDAY" /> 
+</resultMap> 
+  
+<!-- 查询学生list，根据班级id --> 
+<select id="getStudentByClassID" parameterType="String" resultMap="studentResultMap"> 
+  <include refid="selectStudentAll" /> 
+  WHERE ST.CLASS_ID = #{classID} 
+</select> 
+```
+# 1.1.4.2使用resultMap实现聚集 
+使用resultMap，就需要重写一个sql，left join学生表。 
