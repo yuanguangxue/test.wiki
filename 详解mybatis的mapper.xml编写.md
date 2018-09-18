@@ -120,3 +120,23 @@ BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，
   `</constructor>`
 
 `</resultMap>`
+
+当然，我们需要定义StudentEntity实体类的构造方法： 
+
+`public StudentEntity(String studentID, String studentName, String studentSex, Date studentBirthday){ 
+  this.studentID = studentID; 
+  this.studentName = studentName; 
+  this.studentSex = studentSex; 
+  this.studentBirthday = studentBirthday; 
+}` 
+#1.1.3 association联合 
+联合元素用来处理“一对一”的关系。需要指定映射的Java实体类的属性，属性的javaType（通常MyBatis 自己会识别）。对应的数据库表的列名称。如果想覆写的话返回结果的值，需要指定typeHandler。 
+不同情况需要告诉MyBatis 如何加载一个联合。MyBatis 可以用两种方式加载：
+ 
+（1）. select: 执行一个其它映射的SQL 语句返回一个Java实体类型。较灵活； 
+
+（2）. resultsMap: 使用一个嵌套的结果映射来处理通过join查询结果集，映射成Java实体类型。 
+
+例如，一个班级对应一个班主任。 
+
+首先定义好班级中的班主任属性： 
