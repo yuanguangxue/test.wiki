@@ -131,3 +131,6 @@ public StudentEntity(String studentID, String studentName, String studentSex, Da
 例如，一个班级对应一个班主任。 
 
 首先定义好班级中的班主任属性： 
+``` java
+private TeacherEntity teacherEntity; 
+```
