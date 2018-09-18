@@ -486,7 +486,7 @@ for (StudentEntity entityTemp : studentList) {
   System.out.println(entityTemp.toString()); 
 } 
 ```
-#### 2.5.4多参数的实现 
+#### 2.5.4 多参数的实现
 如果想传入多个参数，则需要在接口的参数上添加@Param注解。给出一个实例： 
 接口写法： 
 ``` java
