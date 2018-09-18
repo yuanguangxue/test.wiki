@@ -39,6 +39,7 @@ resultMap 是MyBatis 中最重要最强大的元素了。你可以让你比使�
 resultMap属性：type为java实体类；id为此resultMap的标识。 
 
 resultMap可以设置的映射： 
+
 （1）. constructor – 用来将结果反射给一个实例化好的类的构造器 
 
     a) idArg – ID 参数；将结果集标记为ID，以方便全局调用 
@@ -64,5 +65,20 @@ resultMap可以设置的映射：
 i. nested result mappings –一个case 情形本身就是一个结果映射，因此也可以包括一些相同的元素，也可以引用一个外部resultMap。 
 
 # 1.1.1 id、result 
+
 id、result是最简单的映射，id为主键映射；result其他基本数据库表字段到实体类属性的映射。 
+
 最简单的例子：
+`<resultMap type="liming.student.manager.data.model.StudentEntity" id="studentResultMap">
+ 
+  <id property="studentId"    column="STUDENT_ID" javaType="String" jdbcType="VARCHAR"/> 
+  
+  <result property="studentName"    column="STUDENT_NAME" javaType="String" jdbcType="VARCHAR"/> 
+  
+  <result property="studentSex"    column="STUDENT_SEX" javaType="int" jdbcType="INTEGER"/> 
+  
+  <result property="studentBirthday"  column="STUDENT_BIRTHDAY" javaType="Date" jdbcType="DATE"/> 
+  
+  <result property="studentPhoto" column="STUDENT_PHOTO" javaType="byte[]" jdbcType="BLOB" typeHandler="org.apache.ibatis.type.BlobTypeHandler" /> 
+
+</resultMap> `
