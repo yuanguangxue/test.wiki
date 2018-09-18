@@ -534,3 +534,26 @@ for (StudentEntity entityTemp : studentList) {
 （7）. 者或线程潜在修改。 
 
 例如，创建一个FIFO 缓存让60 秒就清空一次，存储512 个对象结果或列表引用，并且返回的结果是只读。因为在不用的线程里的两个调用者修改它们可能会导致引用冲突。 
+``` xml
+<cache eviction="FIFO" flushInterval="60000" size="512" readOnly="true"> 
+</cache>
+```
+还可以在不同的命名空间里共享同一个缓存配置或者实例。在这种情况下，你就可以使用cache-ref 来引用另外一个缓存。 
+<cache-ref namespace="com.liming.manager.data.StudentMapper"/> 
+Cache 语句属性配置细节： 
+属性	说明	取值	默认值 
+eviction	缓存策略： 
+LRU - 最近最少使用法：移出最近较长周期内都没有被使用的对象。 
+FIFI- 先进先出：移出队列里较早的对象 
+SOFT - 软引用：基于软引用规则，使用垃圾回收机制来移出对象 
+WEAK - 弱引用：基于弱引用规则，使用垃圾回收机制来强制性地移出对象	LRU 
+FIFI 
+SOFT 
+WEAK	LRU 
+flushInterval	代表一个合理的毫秒总计时间。默认是不设置，因此使用无间隔清空即只能调用语句来清空。	正整数
+不设置 
+size	缓存的对象的大小	正整数	1024 
+readOnly	
+只读缓存将对所有调用者返回同一个实例。因此都不能被修改，这可以极大的提高性能。可写的缓存将通过序列 
+化来返回一个缓存对象的拷贝。这会比较慢，但是比较安全。所以默认值是false。 
+true|false	false 
