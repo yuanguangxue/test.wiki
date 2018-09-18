@@ -105,11 +105,11 @@ BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，
 # 1.1.2 constructor 
 我们使用id、result时候，需要定义java实体类的属性映射到数据库表的字段上。这个时候是使用JavaBean实现的。当然我们也可以使用实体类的构造方法来实现值的映射，这个时候是通过构造方法参数的书写的顺序来进行赋值的。使用construcotr功能有限（例如使用collection级联查询）。上面使用id、result实现的功能就可以改为：
 
-`<resultMap type="StudentEntity" id="studentResultMap" >` 
+`<resultMap type="StudentEntity" id="studentResultMap" >`
   
  `<constructor>`
  
-    `<idArg javaType="String" column="STUDENT_ID"/>` 
+    `<idArg javaType="String" column="STUDENT_ID"/>`
     
     `<arg javaType="String" column="STUDENT_NAME"/>`
  
@@ -117,6 +117,6 @@ BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，
  
     `<arg javaType="Date" column="STUDENT_BIRTHDAY"/>`
  
-  `</constructor>` 
+  `</constructor>`
 
 `</resultMap>`
