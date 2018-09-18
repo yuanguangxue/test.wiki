@@ -109,13 +109,13 @@ BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，
   
  `<constructor>`
  
-    `<idArg javaType="String" column="STUDENT_ID"/>`
+   <idArg javaType="String" column="STUDENT_ID"/>
     
-    `<arg javaType="String" column="STUDENT_NAME"/>`
+    <arg javaType="String" column="STUDENT_NAME"/>
  
-    `<arg javaType="String" column="STUDENT_SEX"/>`
+    <arg javaType="String" column="STUDENT_SEX"/>
  
-    `<arg javaType="Date" column="STUDENT_BIRTHDAY"/>`
+    <arg javaType="Date" column="STUDENT_BIRTHDAY"/>
  
   `</constructor>`
 
