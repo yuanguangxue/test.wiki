@@ -306,7 +306,7 @@ resultSetType	forward_only，scroll_sensitive，scroll_insensitive
 只转发，滚动敏感，不区分大小写的滚动	FORWARD_ONLY 
 SCROLL_SENSITIVE 
 SCROLL_INSENSITIVE	驱动器决定 
-# 2.2 insert 
+### 2.2 insert 
 一个简单的insert语句： 
 ``` xml
 <!-- 插入学生 --> 
@@ -372,5 +372,99 @@ AFTER
 statementType	像上面的那样， MyBatis 支持STATEMENT，PREPARED和CALLABLE 的语句形式， 对应Statement ，PreparedStatement 和CallableStatement 响应	STATEMENT 
 PREPARED 
 CALLABLE 
-# 2.3 update、delete 
-一个简单的update： 
+### 2.3 update、delete 
+一个简单的update：
+``` xml
+<!-- 更新学生信息 --> 
+<update id="updateStudent" parameterType="StudentEntity"> 
+    UPDATE STUDENT_TBL 
+      SET STUDENT_TBL.STUDENT_NAME = #{studentName},  
+        STUDENT_TBL.STUDENT_SEX = #{studentSex}, 
+        STUDENT_TBL.STUDENT_BIRTHDAY = #{studentBirthday}, 
+        STUDENT_TBL.CLASS_ID = #{classEntity.classID} 
+     WHERE STUDENT_TBL.STUDENT_ID = #{studentID};   
+</update> 
+```
+一个简单的delete：  
+``` xml
+<!-- 删除学生 --> 
+<delete id="deleteStudent" parameterType="StudentEntity"> 
+    DELETE FROM STUDENT_TBL WHERE STUDENT_ID = #{studentID} 
+</delete> 
+```
+update、delete语句属性配置细节： 
+属性	描述	取值	默认 
+id	在这个模式下唯一的标识符，可被其它语句引用	
+parameterType	传给此语句的参数的完整类名或别名	
+flushCache	如果设为true，则会在每次语句调用的时候就会清空缓存。select 语句默认设为false	true|false	false 
+useCache	如果设为true，则语句的结果集将被缓存。select 语句默认设为false true|false false 
+timeout 设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	true|false	false 
+timeout	设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	正整数	未设置 
+fetchSize	设置一个值后，驱动器会在结果集数目达到此数值后，激发返回，默认为不设值，由驱动器自己决定	正整数	驱动器决定 
+statementType	statement，preparedstatement，callablestatement。 
+预准备语句、可调用语句	STATEMENT 
+PREPARED 
+CALLABLE	PREPARED 
+
+### 2.4 sql 
+Sql元素用来定义一个可以复用的SQL 语句段，供其它语句调用。比如： 
+``` xml
+<!-- 复用sql语句 查询student表所有字段 --> 
+<sql id="selectStudentAll"> 
+    SELECT ST.STUDENT_ID, 
+          ST.STUDENT_NAME, 
+          ST.STUDENT_SEX, 
+          ST.STUDENT_BIRTHDAY, 
+          ST.CLASS_ID 
+       FROM STUDENT_TBL ST 
+</sql> 
+```
+这样，在select的语句中就可以直接引用使用了，将上面select语句改成： 
+``` xml
+<!-- 查询学生，根据id --> 
+<select id="getStudent" parameterType="String" resultMap="studentResultMap"> 
+  <include refid="selectStudentAll"/> 
+      WHERE ST.STUDENT_ID = #{studentID}  
+</select>
+``` 
+### 2.5 parameters 
+        上面很多地方已经用到了参数，比如查询、修改、删除的条件，插入，修改的数据等，MyBatis可以使用的基本数据类型和Java的复杂数据类型。 
+        基本数据类型，String，int，date等。 
+        但是使用基本数据类型，只能提供一个参数，所以需要使用Java实体类，或Map类型做参数类型。通过#{}可以直接得到其属性。 
+#### 2.5.1 基本类型参数 
+根据入学时间，检索学生列表： 
+``` xml
+<!-- 查询学生list，根据入学时间 --> 
+<select id="getStudentListByDate" parameterType="Date" resultMap="studentResultMap"> 
+  SELECT * 
+   FROM STUDENT_TBL ST LEFT JOIN CLASS_TBL CT ON ST.CLASS_ID = CT.CLASS_ID 
+   WHERE CT.CLASS_YEAR = #{classYear};   
+</select> 
+```
+``` java 
+List<StudentEntity> studentList = studentMapper.getStudentListByClassYear(StringUtil.parse("2007-9-1")); 
+for (StudentEntity entityTemp : studentList) { 
+  System.out.println(entityTemp.toString()); 
+} 
+```
+2.5.2 Java实体类型参数 
+根据姓名和性别，检索学生列表。使用实体类做参数： 
+``` xml
+<!-- 查询学生list，like姓名、=性别，参数entity类型 --> 
+<select id="getStudentListWhereEntity" parameterType="StudentEntity" resultMap="studentResultMap"> 
+  SELECT * from STUDENT_TBL ST 
+    WHERE ST.STUDENT_NAME LIKE CONCAT(CONCAT('%', #{studentName}),'%') 
+     AND ST.STUDENT_SEX = #{studentSex} 
+</select> 
+```
+``` java
+StudentEntity entity = new StudentEntity(); 
+entity.setStudentName("李"); 
+entity.setStudentSex("男"); 
+List<StudentEntity> studentList = studentMapper.getStudentListWhereEntity(entity); 
+for (StudentEntity entityTemp : studentList) { 
+  System.out.println(entityTemp.toString()); 
+} 
+```
+#### 2.5.3 Map参数 
+根据姓名和性别，检索学生列表。使用Map做参数： 
