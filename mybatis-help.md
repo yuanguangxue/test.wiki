@@ -426,7 +426,7 @@ Sql元素用来定义一个可以复用的SQL 语句段，供其它语句调用�
   <include refid="selectStudentAll"/> 
       WHERE ST.STUDENT_ID = #{studentID}  
 </select>
-``` 
+```
 ### 2.5 parameters 
         上面很多地方已经用到了参数，比如查询、修改、删除的条件，插入，修改的数据等，MyBatis可以使用的基本数据类型和Java的复杂数据类型。 
         基本数据类型，String，int，date等。 
