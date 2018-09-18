@@ -231,3 +231,146 @@ StudentMapper.xml文件部分内容：
 ```
 # 1.1.4.2使用resultMap实现聚集 
 使用resultMap，就需要重写一个sql，left join学生表。 
+``` xml
+<resultMap type="ClassEntity" id="classResultMap"> 
+  <id property="classID" column="CLASS_ID" /> 
+  <result property="className" column="CLASS_NAME" /> 
+  <result property="classYear" column="CLASS_YEAR" /> 
+  <association property="teacherEntity" column="TEACHER_ID" resultMap="teacherResultMap"/> 
+  <collection property="studentList" column="CLASS_ID" javaType="ArrayList" ofType="StudentEntity" resultMap="studentResultMap"/> 
+</resultMap> 
+  
+<select id="getClassAndTeacherStudent" parameterType="String" resultMap="classResultMap"> 
+  SELECT * 
+   FROM CLASS_TBL CT 
+      LEFT JOIN STUDENT_TBL ST 
+       ON CT.CLASS_ID = ST.CLASS_ID 
+      LEFT JOIN TEACHER_TBL TT 
+       ON CT.TEACHER_ID = TT.TEACHER_ID 
+   WHERE CT.CLASS_ID = #{classID}; 
+</select> 
+```
+其中的teacherResultMap请见上面TeacherMapper.xml文件部分内容中。studentResultMap请见上面StudentMapper.xml文件部分内容中。 
+# 1.1.5discriminator鉴别器 
+有时一个单独的数据库查询也许返回很多不同（但是希望有些关联）数据类型的结果集。鉴别器元素就是被设计来处理这个情况的，还有包括类的继承层次结构。鉴别器非常容易理解，因为它的表现很像Java语言中的switch语句。 
+定义鉴别器指定了column和javaType属性。列是MyBatis查找比较值的地方。JavaType是需要被用来保证等价测试的合适类型（尽管字符串在很多情形下都会有用）。 
+下面这个例子为，当classId为20000001时，才映射classId属性。 
+``` xml
+<resultMap type="liming.student.manager.data.model.StudentEntity" id="resultMap_studentEntity_discriminator"> 
+  <id property="studentId"    column="STUDENT_ID" javaType="String" jdbcType="VARCHAR"/> 
+  <result property="studentName"    column="STUDENT_NAME" javaType="String" jdbcType="VARCHAR"/> 
+  <result property="studentSex"    column="STUDENT_SEX" javaType="int" jdbcType="INTEGER"/> 
+  <result property="studentBirthday"  column="STUDENT_BIRTHDAY" javaType="Date" jdbcType="DATE"/> 
+  <result property="studentPhoto" column="STUDENT_PHOTO" javaType="byte[]" jdbcType="BLOB" typeHandler="org.apache.ibatis.type.BlobTypeHandler" /> 
+  <result property="placeId"      column="PLACE_ID" javaType="String" jdbcType="VARCHAR"/> 
+  <discriminator column="CLASS_ID" javaType="String" jdbcType="VARCHAR"> 
+    <case value="20000001" resultType="liming.student.manager.data.model.StudentEntity" > 
+      <result property="classId" column="CLASS_ID" javaType="String" jdbcType="VARCHAR"/> 
+    </case> 
+  </discriminator> 
+</resultMap> 
+```
+## 2.增删改查、参数、缓存 
+# 2.1 select 
+一个select 元素非常简单。例如： 
+``` xml
+<!-- 查询学生，根据id --> 
+<select id="getStudent" parameterType="String" resultMap="studentResultMap"> 
+  SELECT ST.STUDENT_ID, 
+        ST.STUDENT_NAME, 
+        ST.STUDENT_SEX, 
+        ST.STUDENT_BIRTHDAY, 
+        ST.CLASS_ID 
+     FROM STUDENT_TBL ST 
+     WHERE ST.STUDENT_ID = #{studentID} 
+</select> 
+```
+这条语句就叫做‘getStudent，有一个String参数，并返回一个StudentEntity类型的对象。 
+注意参数的标识是：#{studentID}。 
+select 语句属性配置细节： 
+属性	描述	取值	默认 
+id	在这个模式下唯一的标识符，可被其它语句引用	
+parameterType	传给此语句的参数的完整类名或别名	
+resultType	语句返回值类型的整类名或别名。注意，如果是集合，那么这里填写的是集合的项的整类名或别名，而不是集合本身的类名。（resultType 与resultMap 不能并用）	
+resultMap	引用的外部resultMap 名。结果集映射是MyBatis 中最强大的特性。许多复杂的映射都可以轻松解决。（resultType 与resultMap 不能并用）	
+flushCache	如果设为true，则会在每次语句调用的时候就会清空缓存。select 语句默认设为false	true|false	false 
+useCache	如果设为true，则语句的结果集将被缓存。select 语句默认设为false true|false false 
+timeout 设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	true|false	false 
+timeout	设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	正整数	未设置 
+fetchSize	设置一个值后，驱动器会在结果集数目达到此数值后，激发返回，默认为不设值，由驱动器自己决定	正整数	驱动器决定 
+statementType	statement，preparedstatement，callablestatement。 
+预准备语句、可调用语句	STATEMENT 
+PREPARED 
+CALLABLE	PREPARED 
+resultSetType	forward_only，scroll_sensitive，scroll_insensitive 
+只转发，滚动敏感，不区分大小写的滚动	FORWARD_ONLY 
+SCROLL_SENSITIVE 
+SCROLL_INSENSITIVE	驱动器决定 
+# 2.2 insert 
+一个简单的insert语句： 
+``` xml
+<!-- 插入学生 --> 
+<insert id="insertStudent" parameterType="StudentEntity"> 
+    INSERT INTO STUDENT_TBL (STUDENT_ID, 
+                     STUDENT_NAME, 
+                     STUDENT_SEX, 
+                     STUDENT_BIRTHDAY, 
+                     CLASS_ID) 
+       VALUES  (#{studentID}, 
+             #{studentName}, 
+             #{studentSex}, 
+             #{studentBirthday}, 
+             #{classEntity.classID}) 
+</insert> 
+```
+insert可以使用数据库支持的自动生成主键策略，设置useGeneratedKeys=”true”，然后把keyProperty 设成对应的列，就搞定了。比如说上面的StudentEntity 使用auto-generated 为id 列生成主键.还可以使用selectKey元素。下面例子，使用mysql数据库nextval('student')为自定义函数，用来生成一个key。
+``` xml
+<!-- 插入学生 自动主键--> 
+<insert id="insertStudentAutoKey" parameterType="StudentEntity"> 
+  <selectKey keyProperty="studentID" resultType="String" order="BEFORE"> 
+      select nextval('student') 
+  </selectKey> 
+    INSERT INTO STUDENT_TBL (STUDENT_ID, 
+                 STUDENT_NAME, 
+                 STUDENT_SEX, 
+                 STUDENT_BIRTHDAY, 
+                 CLASS_ID) 
+       VALUES  (#{studentID}, 
+            #{studentName}, 
+            #{studentSex}, 
+            #{studentBirthday}, 
+            #{classEntity.classID})   
+</insert> 
+```
+insert语句属性配置细节： 
+属性	描述	取值	默认 
+id	在这个模式下唯一的标识符，可被其它语句引用	
+parameterType	传给此语句的参数的完整类名或别名	
+flushCache	如果设为true，则会在每次语句调用的时候就会清空缓存。select 语句默认设为false	true|false	false 
+useCache	如果设为true，则语句的结果集将被缓存。select 语句默认设为false true|false false 
+timeout 设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	true|false	false 
+timeout	设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	正整数	未设置 
+fetchSize	设置一个值后，驱动器会在结果集数目达到此数值后，激发返回，默认为不设值，由驱动器自己决定	正整数	驱动器决定 
+statementType	statement，preparedstatement，callablestatement。 
+预准备语句、可调用语句	STATEMENT 
+PREPARED 
+CALLABLE	PREPARED 
+useGeneratedKeys	
+告诉MyBatis 使用JDBC 的getGeneratedKeys 方法来获取数据库自己生成的主键（MySQL、SQLSERVER 等 
+关系型数据库会有自动生成的字段）。默认：false 
+true|false	false 
+keyProperty	
+标识一个将要被MyBatis 设置进getGeneratedKeys 的key 所返回的值，或者为insert 语句使用一个selectKey 
+子元素。 
+
+selectKey语句属性配置细节： 
+属性	描述	取值 
+keyProperty	selectKey 语句生成结果需要设置的属性。	
+resultType	生成结果类型，MyBatis 允许使用基本的数据类型，包括String 、int类型。	
+order	可以设成BEFORE 或者AFTER，如果设为BEFORE，那它会先选择主键，然后设置keyProperty，再执行insert语句；如果设为AFTER，它就先运行insert 语句再运行selectKey 语句，通常是insert 语句中内部调用数据库（像Oracle）内嵌的序列机制。	BEFORE 
+AFTER 
+statementType	像上面的那样， MyBatis 支持STATEMENT，PREPARED和CALLABLE 的语句形式， 对应Statement ，PreparedStatement 和CallableStatement 响应	STATEMENT 
+PREPARED 
+CALLABLE 
+# 2.3 update、delete 
+一个简单的update： 
