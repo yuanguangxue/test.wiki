@@ -83,3 +83,24 @@ id、result是最简单的映射，id为主键映射；result其他基本数据�
   `<result property="studentPhoto" column="STUDENT_PHOTO" javaType="byte[]" jdbcType="BLOB" typeHandler="org.apache.ibatis.type.BlobTypeHandler" />` 
 
 `</resultMap> `
+
+id、result语句属性配置细节： 
+属性 
+描述 
+property 
+需要映射到JavaBean 的属性名称。 
+column 
+数据表的列名或者标签别名。 
+javaType 
+一个完整的类名，或者是一个类型别名。如果你匹配的是一个JavaBean，那MyBatis 通常会自行检测到。然后，如果你是要映射到一个HashMap，那你需要指定javaType 要达到的目的。 
+jdbcType 
+数据表支持的类型列表。这个属性只在insert,update 或delete 的时候针对允许空的列有用。JDBC 需要这项，但MyBatis 不需要。如果你是直接针对JDBC 编码，且有允许空的列，而你要指定这项。 
+typeHandler 
+使用这个属性可以覆写类型处理器。这项值可以是一个完整的类名，也可以是一个类型别名。 
+
+支持的JDBC类型 
+       为了将来的引用，MyBatis 支持下列JDBC 类型，通过JdbcType 枚举： 
+BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，BINARY，BLOB，NVARCHAR，SMALLINT，DOUBLE，LONGVARCHAR，VARBINARY，CLOB，NCHAR，INTEGER，NUMERIC，DATE，LONGVARBINARY，BOOLEAN，NCLOB，BIGINT，DECIMAL，TIME，NULL，CURSOR 
+
+# 1.1.2 constructor 
+我们使用id、result时候，需要定义java实体类的属性映射到数据库表的字段上。这个时候是使用JavaBean实现的。当然我们也可以使用实体类的构造方法来实现值的映射，这个时候是通过构造方法参数的书写的顺序来进行赋值的。使用construcotr功能有限（例如使用collection级联查询）。上面使用id、result实现的功能就可以改为：
