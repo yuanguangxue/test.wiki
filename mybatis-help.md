@@ -304,13 +304,13 @@ select 语句属性配置细节：
   <tr>
    <td>flushCache</td>
    <td>如果设为true，则会在每次语句调用的时候就会清空缓存。select 语句默认设为false</td>
-   <td>true|false</td>
+   <td>true<br>false</td>
    <td>false</td>
   </tr>   
   <tr>
    <td>useCache</td>
    <td>如果设为true，则语句的结果集将被缓存。select 语句默认设为false</td>
-   <td>true|false</td>
+   <td>true<br>false</td>
    <td>false</td>
   </tr>
   <tr>
@@ -328,13 +328,13 @@ select 语句属性配置细节：
   <tr>
    <td>statementType</td>
    <td>statement，preparedstatement，callablestatement。<br/>普通sql语句、预准备语句、可调用语句 </td>
-   <td>STATEMENT|PREPARED|CALLABLE</td>
+   <td>STATEMENT<br>PREPARED<br>CALLABLE</td>
    <td>PREPARED</td>
   </tr>
   <tr>
    <td>resultSetType</td>
    <td>forward_only，scroll_sensitive，scroll_insensitive。<br/>只转发，滚动敏感，不区分大小写的滚动</td>
-   <td>FORWARD_ONLY|SCROLL_SENSITIVE|SCROLL_INSENSITIVE</td>
+   <td>FORWARD_ONLY<br>SCROLL_SENSITIVE<br>SCROLL_INSENSITIVE</td>
    <td>驱动器决定</td>
   </tr>
 </table>
@@ -398,13 +398,13 @@ insert语句属性配置细节：
   <tr>
     <td>flushCache</td>
     <td>如果设为true，则会在每次语句调用的时候就会清空缓存。<br/>select 语句默认设为false</td>
-    <td>true|false</td>
+    <td>true<br>false</td>
     <td>false</td>
   </tr>
   <tr>
     <td>useCache</td>
     <td>如果设为true，则语句的结果集将被缓存。<br/>select 语句默认设为false</td>
-    <td>true|false</td>
+    <td>true<br>false</td>
     <td>false</td>
   </tr>
   <tr>
@@ -422,14 +422,14 @@ insert语句属性配置细节：
   <tr>
    <td>statementType</td>
    <td>statement，preparedstatement，callablestatement。<br/>普通sql语句、预准备语句、可调用语句 </td>
-   <td>STATEMENT|PREPARED|CALLABLE</td>
+   <td>STATEMENT<br>PREPARED<br>CALLABLE</td>
    <td>PREPARED</td>
   </tr>
   <tr>
     <td>useGeneratedKeys</td>
     <td>告诉MyBatis 使用JDBC 的getGeneratedKeys 方法来获取数据库自己生成的主键（MySQL、SQLSERVER 等 
 关系型数据库会有自动生成的字段）。<br/>默认：false </td>
-    <td>true|false</td>
+    <td>true<br>false</td>
     <td>false</td>
   </tr>
   <tr>
@@ -461,12 +461,12 @@ selectKey语句属性配置细节：
   <tr>
     <td>order</td>
     <td>可以设成BEFORE 或者AFTER，如果设为BEFORE，那它会先选择主键，然后设置keyProperty，再执行insert语句；<br/>如果设为AFTER，它就先运行insert 语句再运行selectKey 语句，通常是insert 语句中内部调用数据库（像Oracle）内嵌的序列机制。</td>
-    <td>BEFORE|AFTER </td>    
+    <td>BEFORE<br>AFTER </td>    
   </tr>
   <tr>
     <td>statementType</td>
     <td>像上面的那样， MyBatis 支持STATEMENT，PREPARED和CALLABLE 的语句形式， 对应Statement ，PreparedStatement 和CallableStatement 响应	CALLABLE</td>
-    <td>STATEMENT|PREPARED|CALLABLE</td>    
+    <td>STATEMENT<br>PREPARED<br>CALLABLE</td>    
   </tr>
 </table> 
   
