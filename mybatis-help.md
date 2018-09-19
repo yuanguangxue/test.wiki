@@ -80,8 +80,7 @@ id result语句属性配置细节：
 BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，BINARY，BLOB，NVARCHAR，SMALLINT，DOUBLE，LONGVARCHAR，VARBINARY，CLOB，NCHAR，INTEGER，NUMERIC，DATE，LONGVARBINARY，BOOLEAN，NCLOB，BIGINT，DECIMAL，TIME，NULL，CURSOR 
 
 #### 1.1.2 constructor 
-我们使用id、result时候，需要定义java实体类的属性映射到数据库表的字段上。这个时候是使用JavaBean实现的。当然我们也可以使用实体类的构造方法来实现值的映射，这个时候是通过构造方法参数的书写的顺序来进行赋值的。使用construcotr功能有限（例如使用collection级联查询）。上面使用id、result实现的功能就可以改为：
-
+我们使用id、result时候，需要定义java实体类的属性映射到数据库表的字段上。这个时候是使用JavaBean实现的。当然我们也可以使用实体类的构造方法来实现值的映射，这个时候是通过构造方法参数的书写的顺序来进行赋值的。使用construcotr功能有限（例如使用collection级联查询）。上面使用id、result实现的功能就可以改为：  
 ``` xml
 <resultMap type="StudentEntity" id="studentResultMap" >  
  <constructor> 
@@ -268,9 +267,9 @@ StudentMapper.xml文件部分内容：
      WHERE ST.STUDENT_ID = #{studentID} 
 </select> 
 ```
-这条语句就叫做‘getStudent，有一个String参数，并返回一个StudentEntity类型的对象。 
+这条语句就叫做 ‘getStudent’，有一个String参数，并返回一个StudentEntity类型的对象。 
 注意参数的标识是：#{studentID}。 
-select 语句属性配置细节：
+select 语句属性配置细节：  
 <table>
   <tr>
    <td>属性</td>
@@ -281,26 +280,26 @@ select 语句属性配置细节：
   <tr>
    <td>id</td>
    <td>在这个模式下唯一的标识符，可被其它语句引用</td>
-   <td></td>
-   <td></td>
+   <td>  </td>
+   <td>  </td>
   </tr>
   <tr>
    <td>parameterType</td>
    <td>传给此语句的参数的完整类名或别名</td>
-   <td></td>
-   <td></td>
+   <td>  </td>
+   <td>  </td>
   </tr>
   <tr>
    <td>resultType</td>
    <td>语句返回值类型的整类名或别名。注意，如果是集合，那么这里填写的是集合的项的整类名或别名，而不是集合本身的类名。（resultType 与resultMap 不能并用）</td>
-   <td></td>
-   <td></td>
+   <td>  </td>
+   <td>  </td>
   </tr>
   <tr>
    <td>resultMap</td>
    <td>引用的外部resultMap 名。结果集映射是MyBatis 中最强大的特性。许多复杂的映射都可以轻松解决。（resultType 与resultMap 不能并用）</td>
-   <td></td>
-   <td></td>
+   <td>  </td>
+   <td>  </td>
   </tr>
   <tr>
    <td>flushCache</td>
@@ -325,19 +324,24 @@ select 语句属性配置细节：
    <td>设置一个值后，驱动器会在结果集数目达到此数值后，激发返回，默认为不设值，由驱动器自己决定</td>
    <td>正整数</td>
    <td>驱动器决定</td>
-  </tr>   
-</table> 			 		 
-statementType	statement，preparedstatement，callablestatement。
-预准备语句、可调用语句	STATEMENT 
-PREPARED 
-CALLABLE	PREPARED 
-resultSetType	forward_only，scroll_sensitive，scroll_insensitive 
-只转发，滚动敏感，不区分大小写的滚动	FORWARD_ONLY 
-SCROLL_SENSITIVE 
-SCROLL_INSENSITIVE	驱动器决定 
-### 2.2 insert 
-一个简单的insert语句： 
-``` xml
+  </tr>
+  <tr>
+   <td>statementType</td>
+   <td>statement，preparedstatement，callablestatement。<br/>普通sql语句、预准备语句、可调用语句 </td>
+   <td>STATEMENT|PREPARED|CALLABLE</td>
+   <td>PREPARED</td>
+  </tr>
+  <tr>
+   <td>resultSetType</td>
+   <td>forward_only，scroll_sensitive，scroll_insensitive。<br/>只转发，滚动敏感，不区分大小写的滚动</td>
+   <td>FORWARD_ONLY|SCROLL_SENSITIVE|SCROLL_INSENSITIVE</td>
+   <td>驱动器决定</td>
+  </tr>
+</table>
+  
+### 2.2 insert  
+一个简单的insert语句  
+``` xml  
 <!-- 插入学生 --> 
 <insert id="insertStudent" parameterType="StudentEntity"> 
     INSERT INTO STUDENT_TBL (STUDENT_ID, 
@@ -352,8 +356,8 @@ SCROLL_INSENSITIVE	驱动器决定
              #{classEntity.classID}) 
 </insert> 
 ```
-insert可以使用数据库支持的自动生成主键策略，设置useGeneratedKeys=”true”，然后把keyProperty 设成对应的列，就搞定了。比如说上面的StudentEntity 使用auto-generated 为id 列生成主键.还可以使用selectKey元素。下面例子，使用mysql数据库nextval('student')为自定义函数，用来生成一个key。
-``` xml
+insert可以使用数据库支持的自动生成主键策略，设置useGeneratedKeys=”true”，然后把keyProperty 设成对应的列，就搞定了。比如说上面的StudentEntity 使用auto-generated 为id 列生成主键.还可以使用selectKey元素。下面例子，使用mysql数据库nextval('student')为自定义函数，用来生成一个key。  
+``` xml  
 <!-- 插入学生 自动主键--> 
 <insert id="insertStudentAutoKey" parameterType="StudentEntity"> 
   <selectKey keyProperty="studentID" resultType="String" order="BEFORE"> 
@@ -371,36 +375,101 @@ insert可以使用数据库支持的自动生成主键策略，设置useGenerate
             #{classEntity.classID})   
 </insert> 
 ```
-insert语句属性配置细节： 
-属性	描述	取值	默认 
-id	在这个模式下唯一的标识符，可被其它语句引用	
-parameterType	传给此语句的参数的完整类名或别名	
-flushCache	如果设为true，则会在每次语句调用的时候就会清空缓存。select 语句默认设为false	true|false	false 
-useCache	如果设为true，则语句的结果集将被缓存。select 语句默认设为false true|false false 
-timeout 设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	true|false	false 
-timeout	设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	正整数	未设置 
-fetchSize	设置一个值后，驱动器会在结果集数目达到此数值后，激发返回，默认为不设值，由驱动器自己决定	正整数	驱动器决定 
-statementType	statement，preparedstatement，callablestatement。 
-预准备语句、可调用语句	STATEMENT 
-PREPARED 
-CALLABLE	PREPARED 
-useGeneratedKeys	
-告诉MyBatis 使用JDBC 的getGeneratedKeys 方法来获取数据库自己生成的主键（MySQL、SQLSERVER 等 
-关系型数据库会有自动生成的字段）。默认：false 
-true|false	false 
-keyProperty	
-标识一个将要被MyBatis 设置进getGeneratedKeys 的key 所返回的值，或者为insert 语句使用一个selectKey 
-子元素。 
-
-selectKey语句属性配置细节： 
-属性	描述	取值 
-keyProperty	selectKey 语句生成结果需要设置的属性。	
-resultType	生成结果类型，MyBatis 允许使用基本的数据类型，包括String 、int类型。	
-order	可以设成BEFORE 或者AFTER，如果设为BEFORE，那它会先选择主键，然后设置keyProperty，再执行insert语句；如果设为AFTER，它就先运行insert 语句再运行selectKey 语句，通常是insert 语句中内部调用数据库（像Oracle）内嵌的序列机制。	BEFORE 
-AFTER 
-statementType	像上面的那样， MyBatis 支持STATEMENT，PREPARED和CALLABLE 的语句形式， 对应Statement ，PreparedStatement 和CallableStatement 响应	STATEMENT 
-PREPARED 
-CALLABLE 
+insert语句属性配置细节：  
+<table>
+  <tr>
+    <td>属性</td>
+    <td>描述</td>
+    <td>取值</td>
+    <td>默认</td>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>在这个模式下唯一的标识符，可被其它语句引用</td>
+    <td>  </td>
+    <td>  </td>
+  </tr>
+  <tr>
+    <td>parameterType</td>
+    <td>传给此语句的参数的完整类名或别名</td>
+    <td>  </td>
+    <td>  </td>
+  </tr>
+  <tr>
+    <td>flushCache</td>
+    <td>如果设为true，则会在每次语句调用的时候就会清空缓存。<br/>select 语句默认设为false</td>
+    <td>true|false</td>
+    <td>false</td>
+  </tr>
+  <tr>
+    <td>useCache</td>
+    <td>如果设为true，则语句的结果集将被缓存。<br/>select 语句默认设为false</td>
+    <td>true|false</td>
+    <td>false</td>
+  </tr>
+  <tr>
+    <td>timeout</td>
+    <td>设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定</td>
+    <td>正整数</td>
+    <td>未设置</td>
+  </tr>
+  <tr>
+    <td>fetchSize</td>
+    <td>设置一个值后，驱动器会在结果集数目达到此数值后，<br/>激发返回，默认为不设值，由驱动器自己决定</td>
+    <td>正整数</td>
+    <td>驱动器决定</td>
+  </tr>
+  <tr>
+   <td>statementType</td>
+   <td>statement，preparedstatement，callablestatement。<br/>普通sql语句、预准备语句、可调用语句 </td>
+   <td>STATEMENT|PREPARED|CALLABLE</td>
+   <td>PREPARED</td>
+  </tr>
+  <tr>
+    <td>useGeneratedKeys</td>
+    <td>告诉MyBatis 使用JDBC 的getGeneratedKeys 方法来获取数据库自己生成的主键（MySQL、SQLSERVER 等 
+关系型数据库会有自动生成的字段）。<br/>默认：false </td>
+    <td>true|false</td>
+    <td>false</td>
+  </tr>
+  <tr>
+   <td>keyProperty</td>
+   <td>标识一个将要被MyBatis 设置进getGeneratedKeys 的key 所返回的值，<br/>或者为insert 语句使用一个selectKey 
+子元素。 </td>
+   <td>  </td>
+   <td>  </td>
+  </tr>
+</table> 
+  
+selectKey语句属性配置细节：  
+<table>
+  <tr>
+    <td>属性</td>
+    <td>描述</td>
+    <td>取值</td>    
+  </tr>
+  <tr>
+    <td>keyProperty</td>
+    <td>selectKey 语句生成结果需要设置的属性。</td>
+    <td>  </td>    
+  </tr>
+  <tr>
+    <td>resultType</td>
+    <td>生成结果类型，MyBatis 允许使用基本的数据类型，包括String 、int类型。	</td>
+    <td>  </td>    
+  </tr>
+  <tr>
+    <td>order</td>
+    <td>可以设成BEFORE 或者AFTER，如果设为BEFORE，那它会先选择主键，然后设置keyProperty，再执行insert语句；<br/>如果设为AFTER，它就先运行insert 语句再运行selectKey 语句，通常是insert 语句中内部调用数据库（像Oracle）内嵌的序列机制。</td>
+    <td>BEFORE|AFTER </td>    
+  </tr>
+  <tr>
+    <td>statementType</td>
+    <td>像上面的那样， MyBatis 支持STATEMENT，PREPARED和CALLABLE 的语句形式， 对应Statement ，PreparedStatement 和CallableStatement 响应	CALLABLE</td>
+    <td>STATEMENT|PREPARED|CALLABLE</td>    
+  </tr>
+</table> 
+  
 ### 2.3 update、delete 
 一个简单的update：
 ``` xml
