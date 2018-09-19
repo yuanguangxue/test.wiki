@@ -168,12 +168,12 @@ TeacherMapper.xml文件部分内容：
 ```
 其中的teacherResultMap请见上面TeacherMapper.xml文件部分内容中。 
 #### 1.1.4 collection聚集 
-聚集元素用来处理“一对多”的关系。需要指定映射的Java实体类的属性，属性的javaType（一般为ArrayList）；列表中对象的类型ofType（Java实体类）；对应的数据库表的列名称； 
-不同情况需要告诉MyBatis 如何加载一个聚集。MyBatis 可以用两种方式加载： 
-（1）. select: 执行一个其它映射的SQL 语句返回一个Java实体类型。较灵活； 
-（2）. resultsMap: 使用一个嵌套的结果映射来处理通过join查询结果集，映射成Java实体类型。 
-例如，一个班级有多个学生。 
-首先定义班级中的学生列表属性： 
+聚集元素用来处理“一对多”的关系。需要指定映射的Java实体类的属性，属性的javaType（一般为ArrayList）；列表中对象的类型ofType（Java实体类）；对应的数据库表的列名称；<br/>
+不同情况需要告诉MyBatis 如何加载一个聚集。MyBatis 可以用两种方式加载：<br/>
+（1）. select: 执行一个其它映射的SQL 语句返回一个Java实体类型。较灵活；<br/> 
+（2）. resultsMap: 使用一个嵌套的结果映射来处理通过join查询结果集，映射成Java实体类型。<br/>
+例如，一个班级有多个学生。<br/>
+首先定义班级中的学生列表属性：<br/>
 ``` java
 private List<StudentEntity> studentList;  
 ```
@@ -233,9 +233,11 @@ StudentMapper.xml文件部分内容：
 ```
 其中的teacherResultMap请见上面TeacherMapper.xml文件部分内容中。studentResultMap请见上面StudentMapper.xml文件部分内容中。 
 #### 1.1.5 discriminator鉴别器 
-有时一个单独的数据库查询也许返回很多不同（但是希望有些关联）数据类型的结果集。鉴别器元素就是被设计来处理这个情况的，还有包括类的继承层次结构。鉴别器非常容易理解，因为它的表现很像Java语言中的switch语句。 
-定义鉴别器指定了column和javaType属性。列是MyBatis查找比较值的地方。JavaType是需要被用来保证等价测试的合适类型（尽管字符串在很多情形下都会有用）。 
-下面这个例子为，当classId为20000001时，才映射classId属性。 
+有时一个单独的数据库查询也许返回很多不同（但是希望有些关联）数据类型的结果集。鉴别器元素就是被设计来处理这个情况的，还有包括类的继承层次结构。鉴别器非常容易理解，因为它的表现很像Java语言中的switch语句。<br/>
+　　定义鉴别器指定了column和javaType属性。<br/>
+　　列是MyBatis查找比较值的地方。<br/>
+　　JavaType是需要被用来保证等价测试的合适类型（尽管字符串在很多情形下都会有用）。<br/>
+下面这个例子为，当classId为20000001时，才映射classId属性。<br/>
 ``` xml
 <resultMap type="liming.student.manager.data.model.StudentEntity" id="resultMap_studentEntity_discriminator"> 
   <id property="studentId"    column="STUDENT_ID" javaType="String" jdbcType="VARCHAR"/> 
@@ -268,18 +270,64 @@ StudentMapper.xml文件部分内容：
 ```
 这条语句就叫做‘getStudent，有一个String参数，并返回一个StudentEntity类型的对象。 
 注意参数的标识是：#{studentID}。 
-select 语句属性配置细节： 
-属性	描述	取值	默认 
-id	在这个模式下唯一的标识符，可被其它语句引用	
-parameterType	传给此语句的参数的完整类名或别名	
-resultType	语句返回值类型的整类名或别名。注意，如果是集合，那么这里填写的是集合的项的整类名或别名，而不是集合本身的类名。（resultType 与resultMap 不能并用）	
-resultMap	引用的外部resultMap 名。结果集映射是MyBatis 中最强大的特性。许多复杂的映射都可以轻松解决。（resultType 与resultMap 不能并用）	
-flushCache	如果设为true，则会在每次语句调用的时候就会清空缓存。select 语句默认设为false	true|false	false 
-useCache	如果设为true，则语句的结果集将被缓存。select 语句默认设为false true|false false 
-timeout 设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	true|false	false 
-timeout	设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	正整数	未设置 
-fetchSize	设置一个值后，驱动器会在结果集数目达到此数值后，激发返回，默认为不设值，由驱动器自己决定	正整数	驱动器决定 
-statementType	statement，preparedstatement，callablestatement。 
+select 语句属性配置细节：
+<table>
+  <tr>
+   <td>属性</td>
+   <td>描述</td>
+   <td>取值</td>
+   <td>默认</td>
+  </tr>
+  <tr>
+   <td>id</td>
+   <td>在这个模式下唯一的标识符，可被其它语句引用</td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td>parameterType</td>
+   <td>传给此语句的参数的完整类名或别名</td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td>resultType</td>
+   <td>语句返回值类型的整类名或别名。注意，如果是集合，那么这里填写的是集合的项的整类名或别名，而不是集合本身的类名。（resultType 与resultMap 不能并用）</td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td>resultMap</td>
+   <td>引用的外部resultMap 名。结果集映射是MyBatis 中最强大的特性。许多复杂的映射都可以轻松解决。（resultType 与resultMap 不能并用）</td>
+   <td></td>
+   <td></td>
+  </tr>
+  <tr>
+   <td>flushCache</td>
+   <td>如果设为true，则会在每次语句调用的时候就会清空缓存。select 语句默认设为false</td>
+   <td>true|false</td>
+   <td>false</td>
+  </tr>   
+  <tr>
+   <td>useCache</td>
+   <td>如果设为true，则语句的结果集将被缓存。select 语句默认设为false</td>
+   <td>true|false</td>
+   <td>false</td>
+  </tr>
+  <tr>
+   <td>timeout</td>
+   <td>设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定</td>
+   <td>正整数</td>
+   <td>未设置</td>
+  </tr>
+  <tr>
+   <td>fetchSize</td>
+   <td>设置一个值后，驱动器会在结果集数目达到此数值后，激发返回，默认为不设值，由驱动器自己决定</td>
+   <td>正整数</td>
+   <td>驱动器决定</td>
+  </tr>   
+</table> 			 		 
+statementType	statement，preparedstatement，callablestatement。
 预准备语句、可调用语句	STATEMENT 
 PREPARED 
 CALLABLE	PREPARED 
