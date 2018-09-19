@@ -1,8 +1,7 @@
 # 详解mybatis 的 mapper.xml 编写
 `http://www.jb51.net/article/82028.htm`
-## 1.resultMap 
-SQL 映射XML 文件是所有sql语句放置的地方。需要定义一个workspace，一般定义为对应的接口类的路径。写好SQL语句映射文件后，需要在MyBAtis配置文件mappers标签中引用，例如： 
-
+## 1.resultMap  
+SQL 映射XML 文件是所有sql语句放置的地方。需要定义一个workspace，一般定义为对应的接口类的路径。写好SQL语句映射文件后，需要在MyBAtis配置文件mappers标签中引用，例如：<br/> 
 ```xml 
 <mappers>  
 <mapper resource="com/liming/manager/data/mappers/UserMapper.xml" />  
@@ -24,22 +23,22 @@ SQL 映射XML 文件一些初级的元素：
 ### 1.1 resultMap 
 resultMap 是MyBatis 中最重要最强大的元素了。你可以让你比使用JDBC 调用结果集省掉90%的代码，也可以让你做许多JDBC 不支持的事。现实上，要写一个等同类似于交互的映射这样的复杂语句，可能要上千行的代码。ResultMaps的目的，就是这样简单的语句而不需要多余的结果映射，更多复杂的语句，除了只要一些绝对必须的语句描述关系以外，再也不需要其它的。 
 resultMap属性：type为java实体类；id为此resultMap的标识。   
-resultMap可以设置的映射： 
-（1）. constructor – 用来将结果反射给一个实例化好的类的构造器  
-    a) idArg – ID 参数；将结果集标记为ID，以方便全局调用  
-    b) arg –反射到构造器的通常结果  
-（2）. id – ID 结果，将结果集标记为ID，以方便全局调用  
-（3）. result – 反射到JavaBean 属性的普通结果  
-（4）. association – 复杂类型的结合；多个结果合成的类型  
-    a) nested result mappings – 几resultMap 自身嵌套关联，也可以引用到一个其它上  
-（5）. collection –复杂类型集合a collection of complex types   
-（6）. nested result mappings – resultMap 的集合，也可以引用到一个其它上 
-（7）. discriminator – 使用一个结果值以决定使用哪个resultMap 
-    a) case – 基本一些值的结果映射的case 情形  
-i. nested result mappings –一个case 情形本身就是一个结果映射，因此也可以包括一些相同的元素，也可以引用一个外部resultMap。 
-#### 1.1.1 id、result 
-id、result是最简单的映射，id为主键映射；result其他基本数据库表字段到实体类属性的映射。 
-最简单的例子： 
+resultMap可以设置的映射：<br/>
+（1）. constructor – 用来将结果反射给一个实例化好的类的构造器<br/>
+　　a) idArg – ID 参数；将结果集标记为ID，以方便全局调用<br/>
+　　b) arg –反射到构造器的通常结果<br/>
+（2）. id – ID 结果，将结果集标记为ID，以方便全局调用<br/>
+（3）. result – 反射到JavaBean 属性的普通结果<br/>
+（4）. association – 复杂类型的结合；多个结果合成的类型<br/>
+　　a) nested result mappings – 几resultMap 自身嵌套关联，也可以引用到一个其它上<br/>
+（5）. collection –复杂类型集合a collection of complex types<br/>
+（6）. nested result mappings – resultMap 的集合，也可以引用到一个其它上<br/>
+（7）. discriminator – 使用一个结果值以决定使用哪个resultMap<br/>
+　　a) case – 基本一些值的结果映射的case 情形<br/>
+　　`i. nested result mappings –一个case 情形本身就是一个结果映射，因此也可以包括一些相同的元素，也可以引用一个外部resultMap。`<br/>
+#### 1.1.1 id、result  
+id、result是最简单的映射，id为主键映射；result其他基本数据库表字段到实体类属性的映射。<br/>
+最简单的例子：<br/>
 ``` xml
 <resultMap type="liming.student.manager.data.model.StudentEntity" id="studentResultMap"> 
   <id property="studentId"    column="STUDENT_ID" javaType="String" jdbcType="VARCHAR"/>  
@@ -50,17 +49,32 @@ id、result是最简单的映射，id为主键映射；result其他基本数据�
 </resultMap>
 ```
 id result语句属性配置细节： 
-属性|描述
----|---: 
-property|需要映射到JavaBean 的属性名称。 
-column|数据表的列名或者标签别名。 
-javaType 
-一个完整的类名，或者是一个类型别名。如果你匹配的是一个JavaBean，那MyBatis 通常会自行检测到。然后，如果你是要映射到一个HashMap，那你需要指定javaType 要达到的目的。 
-jdbcType 
-数据表支持的类型列表。这个属性只在insert,update 或delete 的时候针对允许空的列有用。JDBC 需要这项，但MyBatis 不需要。如果你是直接针对JDBC 编码，且有允许空的列，而你要指定这项。 
-typeHandler 
-使用这个属性可以覆写类型处理器。这项值可以是一个完整的类名，也可以是一个类型别名。 
-
+<table>
+  <tr>
+    <td>属性</td>
+    <td>描述</td>
+  </tr>
+ <tr>
+    <td>property</td>
+    <td>需要映射到JavaBean 的属性名称。</td>
+  </tr>
+ <tr>
+    <td>column</td>
+    <td>数据表的列名或者标签别名。 </td>
+  </tr>
+ <tr>
+    <td>javaType</td>
+    <td>一个完整的类名，或者是一个类型别名。<br/>如果你匹配的是一个JavaBean，那MyBatis 通常会自行检测到。<br>然后，如果你是要映射到一个HashMap，那你需要指定javaType 要达到的目的。 </td>
+  </tr>
+ <tr>
+    <td>jdbcType</td>
+    <td>数据表支持的类型列表。<br/>这个属性只在insert,update 或delete 的时候针对允许空的列有用。<br/>JDBC 需要这项，但MyBatis 不需要。如果你是直接针对JDBC 编码，且有允许空的列，而你要指定这项。</td>
+  </tr>
+ <tr>
+    <td>typeHandler</td>
+    <td>使用这个属性可以覆写类型处理器。<br/>这项值可以是一个完整的类名，也可以是一个类型别名。 </td>
+  </tr>
+</table>
 支持的JDBC类型 
        为了将来的引用，MyBatis 支持下列JDBC 类型，通过JdbcType 枚举： 
 BIT，FLOAT，CHAR，TIMESTAMP，OTHER，UNDEFINED，TINYINT，REAL，VARCHAR，BINARY，BLOB，NVARCHAR，SMALLINT，DOUBLE，LONGVARCHAR，VARBINARY，CLOB，NCHAR，INTEGER，NUMERIC，DATE，LONGVARBINARY，BOOLEAN，NCLOB，BIGINT，DECIMAL，TIME，NULL，CURSOR 
@@ -93,14 +107,10 @@ public StudentEntity(String studentID, String studentName, String studentSex, Da
 ```
 #### 1.1.3 association联合 
 联合元素用来处理“一对一”的关系。需要指定映射的Java实体类的属性，属性的javaType（通常MyBatis 自己会识别）。对应的数据库表的列名称。如果想覆写的话返回结果的值，需要指定typeHandler。 
-不同情况需要告诉MyBatis 如何加载一个联合。MyBatis 可以用两种方式加载：
- 
-（1）. select: 执行一个其它映射的SQL 语句返回一个Java实体类型。较灵活； 
-
+不同情况需要告诉MyBatis 如何加载一个联合。MyBatis 可以用两种方式加载：  
+（1）. select: 执行一个其它映射的SQL 语句返回一个Java实体类型。较灵活；  
 （2）. resultsMap: 使用一个嵌套的结果映射来处理通过join查询结果集，映射成Java实体类型。 
-
 例如，一个班级对应一个班主任。 
-
   首先定义好班级中的班主任属性： 
 ``` java
 private TeacherEntity teacherEntity; 
