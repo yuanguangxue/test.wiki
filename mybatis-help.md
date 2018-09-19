@@ -490,20 +490,57 @@ selectKey语句属性配置细节：
     DELETE FROM STUDENT_TBL WHERE STUDENT_ID = #{studentID} 
 </delete> 
 ```
-update、delete语句属性配置细节： 
-属性	描述	取值	默认 
-id	在这个模式下唯一的标识符，可被其它语句引用	
-parameterType	传给此语句的参数的完整类名或别名	
-flushCache	如果设为true，则会在每次语句调用的时候就会清空缓存。select 语句默认设为false	true|false	false 
-useCache	如果设为true，则语句的结果集将被缓存。select 语句默认设为false true|false false 
-timeout 设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	true|false	false 
-timeout	设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定	正整数	未设置 
-fetchSize	设置一个值后，驱动器会在结果集数目达到此数值后，激发返回，默认为不设值，由驱动器自己决定	正整数	驱动器决定 
-statementType	statement，preparedstatement，callablestatement。 
-预准备语句、可调用语句	STATEMENT 
-PREPARED 
-CALLABLE	PREPARED 
-
+update、delete语句属性配置细节：  
+<table>
+  <tr>
+    <td>属性</td>
+    <td>描述</td>
+    <td>取值</td>
+    <td>默认</td>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>在这个模式下唯一的标识符，可被其它语句引用</td>
+    <td>  </td>
+    <td>  </td> 
+  </tr>
+  <tr>
+    <td>parameterType</td>
+    <td>传给此语句的参数的完整类名或别名</td>
+    <td>  </td>
+    <td>  </td> 
+  </tr> 
+  <tr>
+    <td>flushCache</td>
+    <td>如果设为true，则会在每次语句调用的时候就会清空缓存。<br/>select 语句默认设为false</td>
+    <td>true<br>false</td>
+    <td>false</td> 
+  </tr> 
+  <tr>
+    <td>useCache</td>
+    <td>如果设为true，则语句的结果集将被缓存。<br>select 语句默认设为false</td>
+    <td>true<br>false</td>
+    <td>false</td> 
+  </tr>
+  <tr>
+    <td>timeout</td>
+    <td>设置驱动器在抛出异常前等待回应的最长时间，默认为不设值，由驱动器自己决定</td>
+    <td>正整数</td>
+    <td>未设置</td> 
+  </tr> 
+  <tr>
+    <td>fetchSize</td>
+    <td>设置一个值后，驱动器会在结果集数目达到此数值后，激发返回，默认为不设值，由驱动器自己决定</td>
+    <td>正整数</td>
+    <td>驱动器决定</td> 
+  </tr> 
+  <tr>
+    <td>statementType</td>
+    <td>像上面的那样， MyBatis 支持STATEMENT，PREPARED和CALLABLE 的语句形式， 对应Statement ，PreparedStatement 和CallableStatement 响应	CALLABLE</td>
+    <td>STATEMENT<br>PREPARED<br>CALLABLE</td>    
+  </tr>
+</table>
+  
 ### 2.4 sql 
 Sql元素用来定义一个可以复用的SQL 语句段，供其它语句调用。比如： 
 ``` xml
@@ -585,8 +622,8 @@ for (StudentEntity entityTemp : studentList) {
 } 
 ```
 #### 2.5.4 多参数的实现
-如果想传入多个参数，则需要在接口的参数上添加@Param注解。给出一个实例： 
-接口写法： 
+如果想传入多个参数，则需要在接口的参数上添加@Param注解。给出一个实例：  
+接口写法：  
 ``` java
 public List<StudentEntity> getStudentListWhereParam(@Param(value = "name") String name, @Param(value = "sex") String sex, @Param(value = "birthday") Date birthdar, @Param(value = "classEntity") ClassEntity classEntity); 
 ```
@@ -619,10 +656,10 @@ for (StudentEntity entityTemp : studentList) {
 } 
 ```
 #### 2.5.5字符串代入法 
-        默认的情况下，使用#{}语法会促使MyBatis 生成PreparedStatement 属性并且使用PreparedStatement 的参数（=？）来安全的设置值。尽量这些是快捷安全，也是经常使用的。但有时候你可能想直接未更改的字符串代入到SQL 语句中。比如说，对于ORDER BY，你可能会这样使用：ORDER BY ${columnName}但MyBatis 不会修改和规避掉这个字符串。 
-        注意：这样地接收和应用一个用户输入到未更改的语句中，是非常不安全的。这会让用户能植入破坏代码，所以，要么要求字段不要允许客户输入，要么你直接来检测他的合法性 。 
+　　默认的情况下，使用#{}语法会促使MyBatis 生成PreparedStatement 属性并且使用PreparedStatement 的参数（=？）来安全的设置值。<br>尽管这些是快捷安全，也是经常使用的，但有时候你可能想直接未更改的字符串代入到SQL 语句中。<br>比如说，对于ORDER BY，你可能会这样使用：ORDER BY ${columnName}但MyBatis 不会修改和规避掉这个字符串。   
+　　注意：这样地接收和应用一个用户输入到未更改的语句中，是非常不安全的。这会让用户能植入破坏代码，所以，要么要求字段不要允许客户输入，要么你直接来检测他的合法性 。   
 ### 2.6 cache缓存 
-        MyBatis 包含一个强在的、可配置、可定制的缓存机制。MyBatis 3 的缓存实现有了许多改进，既强劲也更容易配置。默认的情况，缓存是没有开启，除了会话缓存以外，它可以提高性能，且能解决全局依赖。开启二级缓存，你只需要在SQL 映射文件中加入简单的一行：<cache/> 
+　　MyBatis 包含一个强在的、可配置、可定制的缓存机制。MyBatis 3 的缓存实现有了许多改进，既强劲也更容易配置。<br>默认的情况，缓存是没有开启，除了会话缓存以外，它可以提高性能，且能解决全局依赖。开启二级缓存，你只需要在SQL 映射文件中加入简单的一行：`<cache/>` 
 这句简单的语句的作用如下： 
 （1）. 所有在映射文件里的select 语句都将被缓存。 
 （2）. 所有在映射文件里insert,update 和delete 语句会清空缓存。 
@@ -631,28 +668,64 @@ for (StudentEntity entityTemp : studentList) {
 （5）. 每个缓存可以存储1024 个列表或对象的引用（不管查询出来的结果是什么）。 
 （6）. 缓存将作为“读/写”缓存，意味着获取的对象不是共享的且对调用者是安全的。不会有其它的调用 
 （7）. 者或线程潜在修改。 
-
-例如，创建一个FIFO 缓存让60 秒就清空一次，存储512 个对象结果或列表引用，并且返回的结果是只读。因为在不用的线程里的两个调用者修改它们可能会导致引用冲突。 
+例如，创建一个FIFO 缓存让60 秒就清空一次，存储512 个对象结果或列表引用，并且返回的结果是只读。<br>因为在不用的线程里的两个调用者修改它们可能会导致引用冲突。 
 ``` xml
 <cache eviction="FIFO" flushInterval="60000" size="512" readOnly="true"> 
 </cache>
 ```
 还可以在不同的命名空间里共享同一个缓存配置或者实例。在这种情况下，你就可以使用cache-ref 来引用另外一个缓存。 
-<cache-ref namespace="com.liming.manager.data.StudentMapper"/> 
+`<cache-ref namespace="com.liming.manager.data.StudentMapper"/>`
 Cache 语句属性配置细节： 
-属性	说明	取值	默认值 
-eviction	缓存策略： 
+<table>
+  <tr>
+    <td>属性</td>
+    <td>描述</td>
+    <td>取值</td>
+    <td>默认</td>
+  </tr>
+  <tr>
+    <td>eviction</td>
+    <td>
+　　缓存策略：  
 LRU - 最近最少使用法：移出最近较长周期内都没有被使用的对象。 
-FIFI- 先进先出：移出队列里较早的对象 
-SOFT - 软引用：基于软引用规则，使用垃圾回收机制来移出对象 
-WEAK - 弱引用：基于弱引用规则，使用垃圾回收机制来强制性地移出对象	LRU 
-FIFI 
-SOFT 
-WEAK	LRU 
-flushInterval	代表一个合理的毫秒总计时间。默认是不设置，因此使用无间隔清空即只能调用语句来清空。	正整数
-不设置 
-size	缓存的对象的大小	正整数	1024 
-readOnly	
-只读缓存将对所有调用者返回同一个实例。因此都不能被修改，这可以极大的提高性能。可写的缓存将通过序列 
-化来返回一个缓存对象的拷贝。这会比较慢，但是比较安全。所以默认值是false。 
-true|false	false 
+FIFI- 先进先出：移出队列里较早的对象 　
+SOFT - 软引用：基于软引用规则，使用垃圾回收机制来移出对象　　
+WEAK - 弱引用：基于弱引用规则，使用垃圾回收机制来强制性地移出对象
+    </td>
+    <td>  
+LRU　　 
+FIFI　　
+SOFT　　
+WEAK　　
+　　</td>
+    <td>
+LRU  
+　　</td>
+  </tr>
+  <tr>
+    <td>flushInterval</td>
+    <td>代表一个合理的毫秒总计时间。默认是不设置，因此使用无间隔清空即只能调用语句来清空。</td>
+    <td>正整数</td>
+    <td>不设置</td>
+  </tr>
+  <tr>
+    <td>size</td>
+    <td>缓存的对象的大小</td>
+    <td>正整数</td>
+    <td>1024</td>
+  </tr>  
+  <tr>
+    <td>readOnly</td>
+    <td>
+只读缓存将对所有调用者返回同一个实例。　　
+因此都不能被修改，这可以极大的提高性能。　　
+可写的缓存将通过序列化来返回一个缓存对象的拷贝。　　
+这会比较慢，但是比较安全。所以默认值是false。 
+　　</td>
+    <td>true<br>false</td>
+    <td>false </td>
+  </tr>  
+</table>
+  
+
+	
